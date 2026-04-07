@@ -1,3 +1,72 @@
+
+
+🚘 Lamborghini Sian Scrollytelling Showcase
+A Next.js 14+ single‑page luxury car experience featuring a scroll‑controlled image sequence (video‑like) with HUD‑style overlays. Inspired by Awwwards‑winning scrollytelling sites, built for premium Italian futurism.
+
+✨ Features
+- Scroll‑synced canvas sequence (300 frames, Retina‑ready)
+- HUD overlay transitions (Hero → Design → Engine → Hybrid Tech)
+- Glassmorphism Navbar with Orbitron/Rajdhani fonts
+- Tailwind v4 theme with Lamborghini‑inspired colors
+- Framer Motion animations for smooth entry/exit
+- Sticky 700vh container ensures sequence completes before natural scroll resumes
+
+🛠 Tech Stack
+- Framework: Next.js 14+ (App Router, TypeScript)
+- Styling: Tailwind CSS v4 (@theme variables)
+- Animation: Framer Motion (useScroll)
+- Core Logic: HTML5 Canvas + MotionValue sync
+
+📂 Project Structure
+app/
+  layout.tsx        # Fonts (Orbitron, Rajdhani)
+  globals.css       # Tailwind theme + global styles
+  page.tsx          # Orchestrator (scroll container, sections)
+
+components/
+  Navbar.tsx        # Glassmorphism nav
+  SianScrollCanvas.tsx   # Canvas renderer (300 frames)
+  SianExperience.tsx     # HUD overlay (scroll phases)
+
+data/
+  carData.ts        # Text content (Hero, Design, Engine, Hybrid)
+
+
+
+🚀 Getting Started
+# Install dependencies
+npm install
+
+# Run dev server
+npm run dev
+
+# Build for production
+npm run build
+
+
+Place your image sequence in:
+public/images/sian-sequence/1.jpg → 300.jpg
+
+
+
+🎨 Theme Colors
+- lamborghini-black: #0d0d0d
+- lamborghini-green: #00FF7F
+- electric-yellow: #FFFF33
+- carbon-gray: #2a2a2a
+
+📜 License
+MIT — free to use, modify, and adapt.
+
+Would you like me to make a dual‑README that covers both Pagani Zonda R and Lamborghini Sian in one repo (like a “Luxury Car Scrollytelling Collection”), or keep them as separate project READMEs?
+
+
+
+
+
+
+
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
