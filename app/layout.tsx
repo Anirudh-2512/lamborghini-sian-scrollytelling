@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Orbitron, Rajdhani } from "next/font/google";
 import "./globals.css";
 
@@ -12,6 +12,13 @@ const rajdhani = Rajdhani({
   weight: ["300", "400", "500", "600", "700"],
   subsets: ["latin"],
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0d0d0d",
+};
 
 export const metadata: Metadata = {
   title: "Lamborghini Sián FKP 37 | Official Showcase",

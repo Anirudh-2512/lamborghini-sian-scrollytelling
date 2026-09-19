@@ -40,8 +40,9 @@ export default function SianScrollCanvas({ scrollYProgress }: SianScrollCanvasPr
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     
-    // Scale for retina
-    const dpr = window.devicePixelRatio || 1;
+    // Scale for retina (capped on mobile for performance)
+    const isMobile = window.innerWidth < 768;
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
     canvas.width = window.innerWidth * dpr;
     canvas.height = window.innerHeight * dpr;
     ctx.scale(dpr, dpr);
@@ -111,10 +112,10 @@ export default function SianScrollCanvas({ scrollYProgress }: SianScrollCanvasPr
     <div className="relative w-full h-full bg-lamborghini-black flex items-center justify-center">
       {imagesLoaded < totalFrames && (
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-lamborghini-black z-10 text-white">
-          <div className="font-orbitron text-lamborghini-green tracking-widest uppercase mb-4">
+          <div className="font-orbitron text-lamborghini-green tracking-widest uppercase mb-4 text-sm sm:text-base">
             Initializing Engine
           </div>
-          <div className="w-64 h-1 bg-carbon-gray rounded-full overflow-hidden">
+          <div className="w-40 sm:w-64 h-1 bg-carbon-gray rounded-full overflow-hidden">
             <div 
               className="h-full bg-lamborghini-green transition-all duration-300"
               style={{ width: `${(imagesLoaded / totalFrames) * 100}%` }}
